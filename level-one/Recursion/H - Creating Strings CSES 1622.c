@@ -1,0 +1,23 @@
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    sort(s.begin(), s.end());
+
+    set<string> permutations;
+    do {
+        permutations.insert(s);
+    } while (next_permutation(s.begin(), s.end()));
+
+    cout << permutations.size() << "\n";
+    for (const auto& perm : permutations) {
+        cout << perm << "\n";
+    }
+
+    return 0;
+}
